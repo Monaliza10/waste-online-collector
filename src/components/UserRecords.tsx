@@ -41,16 +41,16 @@ export default function UserRecords({
     const taskRows = data || [];
     setRecords(taskRows);
 
-    const collectorIds = Array.from(new Set(taskRows.map((task) => task.collector_id).filter(Boolean))) as string[];
+    const collectorIds = Array.from(new Set(taskRows.map((task: TaskRecord) => task.collector_id).filter(Boolean))) as string[];
     if (collectorIds.length > 0) {
       const { data: profileRows } = await supabase.from("profiles").select("id,email").in("id", collectorIds);
 
-      const emailMap = (profileRows || []).reduce<Record<string, string>>((acc, row: any) => {
+      const emailMap = (profileRows || []).reduce((acc: Record<string, string>, row: any) => {
         if (row?.id && row?.email) {
           acc[row.id] = row.email;
         }
         return acc;
-      }, {});
+      }, {} as Record<string, string>);
 
       setCollectorEmails(emailMap);
     } else {
@@ -98,7 +98,7 @@ export default function UserRecords({
         </div>
       ) : (
         <ul className="mt-4 space-y-3">
-          {records.map((task) => {
+          {records.map((task: TaskRecord) => {
             const isAccepted = task.status === "accepted";
             const collectorEmail = task.collector_id ? collectorEmails[task.collector_id] : "";
 

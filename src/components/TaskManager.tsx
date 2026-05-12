@@ -46,16 +46,16 @@ export default function TaskManager({
         setTasks(data);
 
         if (role === "collector") {
-          const requesterIds = Array.from(new Set(data.map((task) => task.user_id).filter(Boolean)));
+          const requesterIds = Array.from(new Set(data.map((task: Task) => task.user_id).filter(Boolean)));
           if (requesterIds.length > 0) {
             const { data: profileRows } = await supabase.from("profiles").select("id,email").in("id", requesterIds);
 
-            const emailMap = (profileRows || []).reduce<Record<string, string>>((acc, row: any) => {
+            const emailMap = (profileRows || []).reduce((acc: Record<string, string>, row: any) => {
               if (row?.id && row?.email) {
                 acc[row.id] = row.email;
               }
               return acc;
-            }, {});
+            }, {} as Record<string, string>);
 
             setRequesterEmails(emailMap);
           } else {
@@ -65,19 +65,19 @@ export default function TaskManager({
         }
 
         if (role === "user") {
-          const collectorIds = Array.from(new Set(data.map((task) => task.collector_id).filter(Boolean)));
+          const collectorIds = Array.from(new Set(data.map((task: Task) => task.collector_id).filter(Boolean)));
           if (collectorIds.length > 0) {
             const { data: profileRows } = await supabase
               .from("profiles")
               .select("id,email")
               .in("id", collectorIds as string[]);
 
-            const emailMap = (profileRows || []).reduce<Record<string, string>>((acc, row: any) => {
+            const emailMap = (profileRows || []).reduce((acc: Record<string, string>, row: any) => {
               if (row?.id && row?.email) {
                 acc[row.id] = row.email;
               }
               return acc;
-            }, {});
+            }, {} as Record<string, string>);
 
             setCollectorEmails(emailMap);
           } else {
@@ -122,7 +122,7 @@ export default function TaskManager({
       setError(updateError.message);
     } else if (updatedTask) {
       setTasks((prev) =>
-        prev.map((task) =>
+        prev.map((task: Task) =>
           task.id === taskId
             ? {
                 ...task,
@@ -141,7 +141,7 @@ export default function TaskManager({
 
       if (!latestTaskError && latestTask?.collector_id === user.id && latestTask?.status === "accepted") {
         setTasks((prev) =>
-          prev.map((task) =>
+          prev.map((task: Task) =>
             task.id === taskId
               ? {
                   ...task,
@@ -210,9 +210,9 @@ export default function TaskManager({
 
   if (loading) return <div>Loading tasks...</div>;
 
-  const availableTasks = role === "collector" ? tasks.filter((task) => task.status === "requested" && !task.collector_id) : [];
-  const acceptedTasks = role === "collector" ? tasks.filter((task) => task.collector_id === user.id && task.status === "accepted") : [];
-  const myTasks = role === "collector" ? tasks.filter((task) => task.collector_id === user.id) : tasks;
+  const availableTasks = role === "collector" ? tasks.filter((task: Task) => task.status === "requested" && !task.collector_id) : [];
+  const acceptedTasks = role === "collector" ? tasks.filter((task: Task) => task.collector_id === user.id && task.status === "accepted") : [];
+  const myTasks = role === "collector" ? tasks.filter((task: Task) => task.collector_id === user.id) : tasks;
 
   const renderTaskCard = (task: Task) => {
     const requesterEmail = requesterEmails[task.user_id];

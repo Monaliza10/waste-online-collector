@@ -56,7 +56,7 @@ export default function Chat({
       if (error) {
         setError(`Unable to load messages: ${error.message}`);
       } else if (data) {
-        setMessages(data.filter((msg) => isMessageInCurrentThread(msg.content)));
+        setMessages((data as Message[]).filter((msg: Message) => isMessageInCurrentThread(msg.content)));
       }
       setLoading(false);
     };
@@ -64,7 +64,7 @@ export default function Chat({
 
     const channel = supabase
       .channel('realtime:messages')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, payload => {
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, (payload: any) => {
         if (payload.eventType === 'INSERT') {
           const insertedMessage = payload.new as Message;
           if (isMessageInCurrentThread(insertedMessage.content)) {
@@ -135,7 +135,7 @@ export default function Chat({
           <div className="flex h-full items-center justify-center text-sm text-slate-500">
             No messages yet. Start the conversation.
           </div>
-        ) : messages.map(msg => {
+        ) : messages.map((msg: Message) => {
           const isMine = msg.sender_id === user.id;
           return (
           <div key={msg.id} className={`mb-3 flex ${isMine ? "justify-end" : "justify-start"}`}>

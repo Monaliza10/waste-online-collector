@@ -40,7 +40,7 @@ export default function AdminPanel({ user }: { user: any }) {
           </tr>
         </thead>
         <tbody>
-          {users.map(u => (
+          {users.map((u: any) => (
             <tr key={u.id}>
               <td className="p-2 border">{u.email}</td>
               <td className="p-2 border">{u.role}</td>
@@ -61,7 +61,7 @@ export default function AdminPanel({ user }: { user: any }) {
           </tr>
         </thead>
         <tbody>
-          {tasks.map(t => (
+          {tasks.map((t: any) => (
             <tr key={t.id}>
               <td className="p-2 border">{t.description}</td>
               <td className="p-2 border">{t.status}</td>

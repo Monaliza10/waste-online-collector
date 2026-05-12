@@ -94,7 +94,7 @@ export default function Dashboard() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
+    } = supabase.auth.onAuthStateChange((event: string, session: any) => {
       // Only clear user on an explicit sign-out event.
       if (event === "SIGNED_OUT") {
         setUser(null);
@@ -147,8 +147,8 @@ export default function Dashboard() {
   }, [user?.id]);
 
   useEffect(() => {
-    const onCollectorOpenChat = (event: Event) => {
-      const customEvent = event as CustomEvent<{ taskId?: string; participantEmail?: string; participantRole?: string }>;
+    const onCollectorOpenChat = (event: any) => {
+      const customEvent = event as any;
       const taskId = customEvent.detail?.taskId || "";
       const participantEmail = customEvent.detail?.participantEmail || "";
       const participantRole = customEvent.detail?.participantRole || "user";

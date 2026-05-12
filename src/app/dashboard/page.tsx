@@ -1,6 +1,9 @@
 "use client";
 import Dashboard from "@/components/Dashboard";
 
+// Force dynamic rendering to avoid build-time static generation issues
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-slate-50">
